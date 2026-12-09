@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1565c0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="板橋華興輸入">
+<title>板橋華興 每日輸入</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--fg:#1b2733;--mut:#667;--pri:#1565c0;--ok:#2e7d32;--bad:#c62828;--line:#d5dde8;--inp:#fffde7}
+@media(prefers-color-scheme:dark){:root{--bg:#10161d;--card:#1a232d;--fg:#e8eef5;--mut:#9aa8b8;--pri:#64b5f6;--ok:#81c784;--bad:#ef9a9a;--line:#2e3b4a;--inp:#3a3720}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,"Microsoft JhengHei",sans-serif;padding:10px max(12px,env(safe-area-inset-left)) 40px}
+.w{max-width:680px;margin:auto}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 8px}
+.store{font-size:15px;color:var(--mut);display:flex;justify-content:space-between}
+.store b{color:var(--pri);font-size:18px}
+.dn{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:center;margin-top:4px}
+.dn button{height:52px;font-size:20px}
+.dn .dt{text-align:center;font-size:22px;font-weight:800;position:relative;border:2px solid var(--pri);border-radius:12px;background:var(--card);height:52px;line-height:48px}
+.dn .dt input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+h2{font-size:17px;margin:0 0 10px;color:var(--pri)}
+label{display:block;font-size:14px;color:var(--mut)}
+input,select,button{font:inherit;color:var(--fg)}
+input[type=text],input[type=date],input[type=month],select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--inp);margin-top:3px}
+button{padding:10px 14px;border:1px solid var(--pri);background:var(--card);border-radius:8px;cursor:pointer}
+button.p{background:var(--pri);color:#fff;font-weight:700}button.big{width:100%;padding:14px;font-size:18px}button:active{opacity:.7}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.line{display:grid;grid-template-columns:1.2fr 1fr 1fr 40px;gap:6px;margin-bottom:8px;align-items:center}
+.line.d{grid-template-columns:1.3fr 1fr 40px}
+.line input,.line select{margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.chip{padding:9px 14px;border-radius:20px;font-size:16px}.x{padding:8px 0;color:var(--bad);border-color:var(--line)}
+@media(max-width:480px){.line{grid-template-columns:1fr 1fr 40px;grid-template-areas:"a a x" "b c c"}.line>:nth-child(1){grid-area:a}.line>:nth-child(2){grid-area:b}.line>:nth-child(3){grid-area:c}.line>:nth-child(4){grid-area:x}.line.d{grid-template-areas:none;grid-template-columns:1.3fr 1fr 40px}.line.d>*{grid-area:auto}}
+.calc div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.calc .t{font-weight:700}.calc #diff{font-size:24px;font-weight:800}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.sm{font-size:13px;color:var(--mut)}
+#st{font-size:13px;color:var(--ok)}
+details summary{cursor:pointer;color:var(--pri);font-weight:600}
+.nm{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:6px}
+#msg{min-height:20px;font-weight:600;font-size:14px}
+</style></head><body><div class="w">
+<div class="top"><div class="store"><span>門市:<b>板橋華興</b></span><span id="st">已自動儲存</span></div>
+<div class="dn"><button id="prev" aria-label="前一天">◀</button><div class="dt"><span id="dtx"></span><input type="date" id="d"></div><button id="next" aria-label="後一天">▶</button></div></div>
+
+<div class="c"><h2>1. 現金帳</h2>
+<div class="row"><label>收銀人員(今天誰收銀)<input type="text" id="cs" list="ppl" placeholder="姓名"></label><label>結帳人員(誰算錢、結尾帳)<input type="text" id="cl" list="ppl" placeholder="姓名"></label></div><datalist id="ppl"></datalist>
+<div class="row"><label>帳上現金(POS 今日現金)<input type="text" inputmode="decimal" id="pos" placeholder="0"></label>
+<label>營業外收入(收廢油、他店拿現金買料…)<input type="text" inputmode="decimal" id="nonop" placeholder="0"></label></div>
+<label style="margin-bottom:10px">營業外收入原因(有填營業外收入就必須寫)<input type="text" id="nr" placeholder="例:收廢油、板橋華興拿現金買蛋"></label><div class="sm bad" id="nrw" style="margin:-4px 0 10px"></div>
+<div class="row"><label>實點現金(算錢人員點的抽屜現金)<input type="text" inputmode="decimal" id="cnt"></label><div></div></div>
+<div class="calc">
+<div><span>帳上現金 + 營業外收入</span><span id="k1">0</span></div>
+<div><span>− 抽屜現金支出(見下方費用)</span><span id="k2">0</span></div>
+<div class="t"><span>= 應有現金</span><span id="k3">0</span></div>
+<div><span>實點現金</span><span id="k4">—</span></div>
+<div><span>差額(實點 − 應有)</span><span id="diff">—</span></div>
+<div class="sm" id="dtxt" style="border:0">填入實點現金後自動顯示是否有差額。</div></div></div>
+
+<div class="c"><h2>2. 今日費用</h2>
+<div class="sm" style="margin-bottom:6px">快捷:點項目名稱直接新增一筆</div><div class="chips" id="chips"></div><div id="exp"></div><button id="addE">＋ 新增一筆費用</button>
+<div class="sm" style="margin-top:8px">支出來源:<b>抽屜現金</b>=今天收銀抽屜拿的現金;<b>店內現金</b>=前幾天留在店內的現金;<b>轉帳</b>=不動用現金。金額可寫 100+250。總部進貨不用填。</div>
+<div class="sm" id="esum" style="margin-top:6px"></div></div>
+
+<div class="c"><h2>3. 銀行存款(有存款才填)</h2>
+<div id="dep"></div><button id="addD">＋ 新增一筆存款</button></div>
+
+<div class="c"><label>註記<input type="text" id="note" placeholder="例:廢油 3 桶、短少原因…"></label><div id="msg"></div></div>
+
+<div class="c"><h2>匯出給財務報表製作人</h2>
+<label>月份<input type="month" id="m"></label>
+<button class="p big" id="xl" style="margin-top:10px">匯出 Excel</button>
+<div class="sm" style="margin-top:8px">檔名會自動帶入「店名_年月」,例:門市輸入_板橋華興_2026-12.xlsx。把這個檔案傳給財務報表製作人即可。</div></div>
+
+<div class="c"><details><summary>費用項目(須與報表「設定」頁相同)</summary>
+<div class="sm" style="margin:6px 0">每行一個項目名稱,改完按「儲存」。</div>
+<div id="names"></div><button id="sn">儲存</button></details></div>
+<div class="c"><details><summary>備份與還原</summary><div style="margin-top:8px"><button id="bk">備份(下載檔案)</button></div>
+<div style="margin-top:8px"><label>還原:選擇備份檔<input type="file" id="rs" accept=".json"></label></div>
+<div class="sm" style="margin-top:6px">資料只存在這台裝置的瀏覽器,換手機或清除瀏覽資料前請先備份。</div></details></div>
+</div>
+<script>
+const STORE="板橋華興",K="entry_"+STORE,NK="items_"+STORE;
+const DEF=["生菜","外購","蛋","勞保","健保","薪資","房租","電話費","水費","電費","瓦斯","其他支出"];
+const SRC=["抽屜現金","店內現金","轉帳"];
+const $=i=>document.getElementById(i);
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+let data=ld(K,{}),items=ld(NK,DEF),smap=ld("src_"+STORE,{});
+function sv(){try{localStorage.setItem(K,JSON.stringify(data));$("st").textContent="已自動儲存";$("st").style.color=""}catch(e){$("st").textContent="⚠ 無法儲存,請盡快匯出";$("st").style.color="var(--bad)"}}
+function num(s){if(s==null||String(s).trim()==="")return null;const p=String(s).replace(/[，,\s]/g,"").split("+");let t=0;for(const x of p){if(x===""||isNaN(+x))return NaN;t+=+x}return Math.round(t*100)/100}
+const N=x=>{const n=num(x);return n==null||isNaN(n)?0:n},fm=n=>n.toLocaleString("zh-TW",{maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const WD=["日","一","二","三","四","五","六"];
+let cur=null;
+function rec(){const k=$("d").value;if(!data[k])data[k]={exp:[],dep:[]};return data[k]}
+function showDate(){const d=new Date($("d").value+"T00:00:00");$("dtx").textContent=$("d").value+"("+WD[d.getDay()]+")"}
+function optsItems(sel){const l=[...items.filter(Boolean)];if(sel&&!l.includes(sel))l.push(sel);return '<option value="">選項目…</option>'+l.map(x=>`<option${x===sel?" selected":""}>${x}</option>`).join("")}
+function drawLists(){
+ const r=data[$("d").value]||{exp:[],dep:[]};
+ $("exp").innerHTML=(r.exp||[]).map((e,i)=>`<div class="line" data-i="${i}"><select class="ei">${optsItems(e.i)}</select><input type="text" inputmode="decimal" class="ea" placeholder="金額" value="${e.a??""}"><select class="es">${SRC.map(s=>`<option${s===e.s?" selected":""}>${s}</option>`).join("")}</select><button class="x" data-del="e${i}">✕</button></div>`).join("");
+ $("dep").innerHTML=(r.dep||[]).map((e,i)=>`<div class="line d" data-i="${i}"><input type="date" class="dd" value="${e.d||$("d").value}"><input type="text" inputmode="decimal" class="da" placeholder="存款金額" value="${e.a??""}"><button class="x" data-del="d${i}">✕</button></div>`).join("")}
+function load(){showDate();const r=data[$("d").value]||{};$("pos").value=r.pos??"";$("nonop").value=r.nonop??"";$("nr").value=r.nr??"";$("cs").value=r.cs??"";$("cl").value=r.cl??"";$("cnt").value=r.cnt??"";$("note").value=r.note??"";drawLists();calc()}
+function chips(){$("chips").innerHTML=items.filter(Boolean).map(i=>`<button class="chip" data-chip="${i}">${i}</button>`).join("")}
+function collect(){const k=$("d").value;if(!k)return;const r={pos:$("pos").value.trim(),nonop:$("nonop").value.trim(),nr:$("nr").value.trim(),cs:$("cs").value.trim(),cl:$("cl").value.trim(),cnt:$("cnt").value.trim(),note:$("note").value.trim(),exp:[],dep:[]};
+ document.querySelectorAll("#exp .line").forEach(l=>r.exp.push({i:l.querySelector(".ei").value,a:l.querySelector(".ea").value.trim(),s:l.querySelector(".es").value}));
+ document.querySelectorAll("#dep .line").forEach(l=>r.dep.push({d:l.querySelector(".dd").value,a:l.querySelector(".da").value.trim()}));
+r.exp.forEach(e=>{if(e.i&&e.s)smap[e.i]=e.s});try{localStorage.setItem("src_"+STORE,JSON.stringify(smap))}catch(_){}
+ const empty=!r.pos&&!r.nonop&&!r.nr&&!r.cs&&!r.cl&&!r.cnt&&!r.note&&!r.exp.length&&!r.dep.length;
+ if(empty)delete data[k];else data[k]=r;sv()}
+function calc(){const r=data[$("d").value]||{exp:[],dep:[]};let dr=0,st=0,tr=0;
+ (r.exp||[]).forEach(e=>{const a=N(e.a);if(e.s==="抽屜現金")dr+=a;else if(e.s==="店內現金")st+=a;else tr+=a});
+ $("nrw").textContent=(N(r.nonop)!==0&&!(r.nr||"").trim())?"⚠ 有營業外收入,請寫原因":"";
+ const base=N(r.pos)+N(r.nonop),exp=Math.round((base-dr)*100)/100;
+ $("k1").textContent=fm(base);$("k2").textContent=fm(dr);$("k3").textContent=fm(exp);
+ $("esum").textContent=`費用合計 ${fm(dr+st+tr)}(抽屜現金 ${fm(dr)}・店內現金 ${fm(st)}・轉帳 ${fm(tr)})`;
+ const c=(r.cnt||"").trim();
+ if(c===""||isNaN(num(c))){$("k4").textContent="—";$("diff").textContent="—";$("diff").className="";$("dtxt").textContent="填入實點現金後自動顯示是否有差額。";return}
+ const a=num(c),d=Math.round((a-exp)*100)/100;$("k4").textContent=fm(a);$("diff").textContent=(d>0?"+":"")+fm(d);$("diff").className=d===0?"ok":"bad";
+ $("dtxt").textContent=d===0?"✔ 帳實相符,沒有差額":(d>0?"實點比應有現金多 "+fm(d)+",請檢查是否漏記支出":"實點比應有現金少 "+fm(-d)+",請檢查是否漏記支出或短少")}
+function change(){collect();calc();people()}
+function go(n){collect();const d=new Date($("d").value+"T00:00:00");d.setDate(d.getDate()+n);$("d").value=iso(d);$("m").value=$("d").value.slice(0,7);load()}
+document.addEventListener("input",e=>{if(e.target.closest("#exp,#dep")||["pos","nonop","nr","cs","cl","cnt","note"].includes(e.target.id))change()});
+document.addEventListener("change",e=>{if(e.target.closest("#exp,#dep"))change()});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-chip]");if(c){collect();const r=rec();(r.exp=r.exp||[]).push({i:c.dataset.chip,a:"",s:smap[c.dataset.chip]||"抽屜現金"});sv();drawLists();calc();const a=document.querySelectorAll("#exp .ea");a[a.length-1].focus();return}
+ const b=e.target.closest("[data-del]");if(!b)return;const t=b.dataset.del,i=+t.slice(1);const r=rec();(t[0]==="e"?r.exp:r.dep).splice(i,1);sv();drawLists();calc()});
+$("addE").onclick=()=>{collect();const r=rec();(r.exp=r.exp||[]).push({i:"",a:"",s:"抽屜現金"});sv();drawLists();calc();const s=document.querySelectorAll("#exp .ei");s[s.length-1].focus()};
+$("addD").onclick=()=>{collect();const r=rec();(r.dep=r.dep||[]).push({d:$("d").value,a:""});sv();drawLists()};
+$("d").onchange=()=>{collect();$("m").value=$("d").value.slice(0,7);load()};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+function people(){const s=new Set();Object.values(data).forEach(r=>{if(r.cs)s.add(r.cs);if(r.cl)s.add(r.cl)});$("ppl").innerHTML=[...s].map(x=>`<option value="${x}">`).join("")}
+function drawNames(){$("names").innerHTML="";items.concat(["","",""].slice(0,Math.max(0,15-items.length))).forEach(n=>{const i=document.createElement("input");i.type="text";i.value=n||"";i.placeholder="(空白)";const w=document.createElement("div");w.className="nm";w.appendChild(i);$("names").appendChild(w)})}
+$("sn").onclick=()=>{items=[...document.querySelectorAll("#names input")].map(i=>i.value.trim()).filter(Boolean);try{localStorage.setItem(NK,JSON.stringify(items))}catch(e){}drawNames();chips();drawLists();$("msg").textContent="項目已儲存"};
+/* ---------- minimal XLSX writer (no library) ---------- */
+const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+const enc=new TextEncoder();
+function zip(files){const out=[],cd=[];let off=0;const u16=v=>[v&255,v>>8&255],u32=v=>[v&255,v>>8&255,v>>16&255,v>>24&255];
+ files.forEach(([name,txt])=>{const nb=enc.encode(name),d=enc.encode(txt),c=crc(d);
+  const h=[0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0)];
+  out.push(new Uint8Array(h),nb,d);
+  cd.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+  off+=h.length+nb.length+d.length});
+ const cs=cd.reduce((a,b)=>a+b.length,0);
+ return new Blob([...out,...cd,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cs),...u32(off),0,0])],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"");
+const colL=i=>{let s="";i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+function serial(s){const[y,m,d]=s.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5)}
+/* cell: string | number | {d:"yyyy-mm-dd"} | null */
+function sheet(rows,widths){let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")+'</cols><sheetData>';
+ rows.forEach((r,ri)=>{x+=`<row r="${ri+1}">`;r.forEach((v,ci)=>{if(v===null||v===undefined||v==="")return;const a=colL(ci)+(ri+1);
+  if(ri===0)x+=`<c r="${a}" s="2" t="inlineStr"><is><t>${esc(v)}</t></is></c>`;
+  else if(typeof v==="number")x+=`<c r="${a}"><v>${v}</v></c>`;
+  else if(typeof v==="object")x+=`<c r="${a}" s="1"><v>${serial(v.d)}</v></c>`;
+  else x+=`<c r="${a}" t="inlineStr"><is><t>${esc(v)}</t></is></c>`});x+="</row>"});
+ return x+"</sheetData></worksheet>"}
+function xlsx(s1,s2){return zip([
+ ["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+ ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ["xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="匯入資料" sheetId="1" r:id="rId1"/><sheet name="每日核對" sheetId="2" r:id="rId2"/></sheets></workbook>'],
+ ["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+ ["xl/styles.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Microsoft JhengHei"/></font><font><b/><sz val="11"/><name val="Microsoft JhengHei"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>'],
+ ["xl/worksheets/sheet1.xml",s1],["xl/worksheets/sheet2.xml",s2]])}
+function exportXlsx(){collect();const ym=$("m").value;if(!ym)return $("msg").textContent="請選月份";
+ const keys=Object.keys(data).filter(k=>k.startsWith(ym)).sort();const nop=keys.filter(k=>(data[k].pos||data[k].cnt)&&(!(data[k].cs||"").trim()||!(data[k].cl||"").trim()));if(nop.length){$("msg").style.color="var(--bad)";return $("msg").textContent="這些日期缺「收銀人員」或「結帳人員」:"+nop.map(k=>k.slice(5)).join("、")}
+ const miss=keys.filter(k=>N(data[k].nonop)!==0&&!(data[k].nr||"").trim());if(miss.length){$("msg").style.color="var(--bad)";return $("msg").textContent="這些日期有營業外收入但沒寫原因:"+miss.map(k=>k.slice(5)).join("、")}
+ if(!keys.length){$("msg").style.color="var(--bad)";return $("msg").textContent="這個月份沒有資料"}
+ const R=[["店名","年月","日期","類型","項目","金額","來源/說明","註記","ID"]],D=[["日期","帳上現金","營業外收入","抽屜現金支出","應有現金","實點現金","差額","店內現金支出","轉帳支出","銀行存款","營業外收入原因","收銀人員","結帳人員","註記"]];
+ keys.forEach(k=>{const r=data[k],b=[STORE,ym,{d:k}];
+  [["帳上現金",r.pos],["營業外收入",r.nonop],["實點現金",r.cnt]].forEach(([n,v])=>{const a=num(v);if(a!=null&&!isNaN(a))R.push([...b,"現金帳",n,a,n==="營業外收入"?(r.nr||""):"","",`${STORE}|${k}|現金帳|${n}`])});
+  if(r.cs)R.push([...b,"現金帳","收銀人員","",r.cs,"",`${STORE}|${k}|現金帳|收銀人員`]);if(r.cl)R.push([...b,"現金帳","結帳人員","",r.cl,"",`${STORE}|${k}|現金帳|結帳人員`]);
+  if(r.note)R.push([...b,"現金帳","註記","","",r.note,`${STORE}|${k}|現金帳|註記`]);
+  let dr=0,st=0,tr=0;(r.exp||[]).forEach((e,i)=>{const a=num(e.a);if(!e.i||a==null||isNaN(a))return;R.push([...b,"費用",e.i,a,e.s,"",`${STORE}|${k}|費用|${i+1}`]);if(e.s==="抽屜現金")dr+=a;else if(e.s==="店內現金")st+=a;else tr+=a});
+  let dep=0;(r.dep||[]).forEach((e,i)=>{const a=num(e.a);if(a==null||isNaN(a))return;R.push([STORE,(e.d||k).slice(0,7),{d:e.d||k},"存款","銀行存款",a,"存款","",`${STORE}|${k}|存款|${i+1}`]);dep+=a});
+  const base=N(r.pos)+N(r.nonop),ex=Math.round((base-dr)*100)/100,c=num(r.cnt);
+  D.push([{d:k},num(r.pos)??"",num(r.nonop)??"",dr||"",ex,c==null||isNaN(c)?"":c,c==null||isNaN(c)?"":Math.round((c-ex)*100)/100,st||"",tr||"",dep||"",r.nr||"",r.cs||"",r.cl||"",r.note||""])});
+ const blob=xlsx(sheet(R,[12,10,13,10,14,12,14,28,30]),sheet(D,[13,12,12,13,12,12,10,13,12,12,26,12,12,30]));
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`門市輸入_${STORE}_${ym}.xlsx`;document.body.appendChild(a);a.click();a.remove();
+ $("msg").style.color="var(--ok)";$("msg").textContent="已匯出 "+a.download}
+$("xl").onclick=exportXlsx;
+function dl(n,t,ty){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
+$("bk").onclick=()=>dl(`備份_${STORE}_${iso(new Date())}.json`,JSON.stringify({store:STORE,data,items}),"application/json");
+$("rs").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(o.store&&o.store!==STORE)return $("msg").textContent="這是「"+o.store+"」的備份,不能還原到這裡";data=o.data||{};items=o.items||items;sv();try{localStorage.setItem(NK,JSON.stringify(items))}catch(_){}drawNames();load();$("msg").textContent="已還原"}catch(_){$("msg").textContent="檔案格式錯誤"}};rd.readAsText(f)};
+$("d").value=iso(new Date());$("m").value=$("d").value.slice(0,7);drawNames();chips();people();load();
+</script></body></html>

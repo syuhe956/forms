@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1565c0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="板橋華興輸入">
-<title>板橋華興 每日輸入</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1565c0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="板橋貴興輸入">
+<title>板橋貴興 每日輸入</title>
 <style>
 :root{--bg:#f4f7fb;--card:#fff;--fg:#1b2733;--mut:#667;--pri:#1565c0;--ok:#2e7d32;--bad:#c62828;--line:#d5dde8;--inp:#fffde7}
 @media(prefers-color-scheme:dark){:root{--bg:#10161d;--card:#1a232d;--fg:#e8eef5;--mut:#9aa8b8;--pri:#64b5f6;--ok:#81c784;--bad:#ef9a9a;--line:#2e3b4a;--inp:#3a3720}}
@@ -24,7 +24,7 @@ button.p{background:var(--pri);color:#fff;font-weight:700}button.big{width:100%;
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .line{display:grid;grid-template-columns:1.2fr 1fr 1fr 40px;gap:6px;margin-bottom:8px;align-items:center}
 .line.d{grid-template-columns:1.3fr 1fr 40px}
-.line input,.line select{margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.chip{padding:9px 14px;border-radius:20px;font-size:16px}.x{padding:8px 0;color:var(--bad);border-color:var(--line)}
+.line input,.line select{margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.chip{padding:9px 14px;border-radius:20px;font-size:16px}.line .en{grid-column:1/-1}.need{border-color:var(--bad)!important;background:#ffebee!important}.x{padding:8px 0;color:var(--bad);border-color:var(--line)}
 @media(max-width:480px){.line{grid-template-columns:1fr 1fr 40px;grid-template-areas:"a a x" "b c c"}.line>:nth-child(1){grid-area:a}.line>:nth-child(2){grid-area:b}.line>:nth-child(3){grid-area:c}.line>:nth-child(4){grid-area:x}.line.d{grid-template-areas:none;grid-template-columns:1.3fr 1fr 40px}.line.d>*{grid-area:auto}}
 .calc div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
 .calc .t{font-weight:700}.calc #diff{font-size:24px;font-weight:800}
@@ -34,7 +34,7 @@ details summary{cursor:pointer;color:var(--pri);font-weight:600}
 .nm{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:6px}
 #msg{min-height:20px;font-weight:600;font-size:14px}
 </style></head><body><div class="w">
-<div class="top"><div class="store"><span>門市:<b>板橋華興</b></span><span id="st">已自動儲存</span></div>
+<div class="top"><div class="store"><span>門市:<b>板橋貴興</b></span><span id="st">已自動儲存</span></div>
 <div class="dn"><button id="prev" aria-label="前一天">◀</button><div class="dt"><span id="dtx"></span><input type="date" id="d"></div><button id="next" aria-label="後一天">▶</button></div></div>
 
 <div class="c"><h2>1. 現金帳</h2>
@@ -53,7 +53,7 @@ details summary{cursor:pointer;color:var(--pri);font-weight:600}
 
 <div class="c"><h2>2. 今日費用</h2>
 <div class="sm" style="margin-bottom:6px">快捷:點項目名稱直接新增一筆</div><div class="chips" id="chips"></div><div id="exp"></div><button id="addE">＋ 新增一筆費用</button>
-<div class="sm" style="margin-top:8px">支出來源:<b>抽屜現金</b>=今天收銀抽屜拿的現金;<b>店內現金</b>=前幾天留在店內的現金;<b>轉帳</b>=不動用現金。金額可寫 100+250。總部進貨不用填。</div>
+<div class="sm" style="margin-top:8px">支出來源:<b>抽屜現金</b>=今天收銀抽屜拿的現金;<b>結存現金</b>=前幾天收入累積存下來的現金;<b>轉帳</b>=不動用現金。金額可寫 100+250。總部進貨不用填。</div>
 <div class="sm" id="esum" style="margin-top:6px"></div></div>
 
 <div class="c"><h2>3. 銀行存款(有存款才填)</h2>
@@ -64,7 +64,7 @@ details summary{cursor:pointer;color:var(--pri);font-weight:600}
 <div class="c"><h2>匯出給財務報表製作人</h2>
 <label>月份<input type="month" id="m"></label>
 <button class="p big" id="xl" style="margin-top:10px">匯出 Excel</button>
-<div class="sm" style="margin-top:8px">檔名會自動帶入「店名_年月」,例:門市輸入_板橋華興_2026-12.xlsx。把這個檔案傳給財務報表製作人即可。</div></div>
+<div class="sm" style="margin-top:8px">檔名會自動帶入「店名_年月」,例:門市輸入_板橋貴興_2026-12.xlsx。把這個檔案傳給財務報表製作人即可。</div></div>
 
 <div class="c"><details><summary>費用項目(須與報表「設定」頁相同)</summary>
 <div class="sm" style="margin:6px 0">每行一個項目名稱,改完按「儲存」。</div>
@@ -74,47 +74,48 @@ details summary{cursor:pointer;color:var(--pri);font-weight:600}
 <div class="sm" style="margin-top:6px">資料只存在這台裝置的瀏覽器,換手機或清除瀏覽資料前請先備份。</div></details></div>
 </div>
 <script>
-const STORE="板橋華興",K="entry_"+STORE,NK="items_"+STORE;
-const DEF=["生菜","外購","蛋","勞保","健保","薪資","房租","電話費","水費","電費","瓦斯","其他支出"];
-const SRC=["抽屜現金","店內現金","轉帳"];
+const STORE="板橋貴興",K="entry_"+STORE,NK="items_"+STORE;
+const DEF=["生菜","外購-食材","蛋","勞保","健保","薪資","房租","電話費","水費","電費","瓦斯","其他支出"];
+const SRC=["抽屜現金","結存現金","轉帳"];
+const OTH="其他支出";
 const $=i=>document.getElementById(i);
 function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-let data=ld(K,{}),items=ld(NK,DEF),smap=ld("src_"+STORE,{});
+let data=ld(K,{}),items=ld(NK,DEF).map(x=>x==="外購"?"外購-食材":x),smap=ld("src_"+STORE,{});
 function sv(){try{localStorage.setItem(K,JSON.stringify(data));$("st").textContent="已自動儲存";$("st").style.color=""}catch(e){$("st").textContent="⚠ 無法儲存,請盡快匯出";$("st").style.color="var(--bad)"}}
 function num(s){if(s==null||String(s).trim()==="")return null;const p=String(s).replace(/[，,\s]/g,"").split("+");let t=0;for(const x of p){if(x===""||isNaN(+x))return NaN;t+=+x}return Math.round(t*100)/100}
 const N=x=>{const n=num(x);return n==null||isNaN(n)?0:n},fm=n=>n.toLocaleString("zh-TW",{maximumFractionDigits:2});
 const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const WD=["日","一","二","三","四","五","六"];
-let cur=null;
+let cur=null;Object.values(data).forEach(r=>(r.exp||[]).forEach(e=>{if(e.s==="店內現金")e.s="結存現金"}));for(const k in smap)if(smap[k]==="店內現金")smap[k]="結存現金";
 function rec(){const k=$("d").value;if(!data[k])data[k]={exp:[],dep:[]};return data[k]}
 function showDate(){const d=new Date($("d").value+"T00:00:00");$("dtx").textContent=$("d").value+"("+WD[d.getDay()]+")"}
 function optsItems(sel){const l=[...items.filter(Boolean)];if(sel&&!l.includes(sel))l.push(sel);return '<option value="">選項目…</option>'+l.map(x=>`<option${x===sel?" selected":""}>${x}</option>`).join("")}
 function drawLists(){
  const r=data[$("d").value]||{exp:[],dep:[]};
- $("exp").innerHTML=(r.exp||[]).map((e,i)=>`<div class="line" data-i="${i}"><select class="ei">${optsItems(e.i)}</select><input type="text" inputmode="decimal" class="ea" placeholder="金額" value="${e.a??""}"><select class="es">${SRC.map(s=>`<option${s===e.s?" selected":""}>${s}</option>`).join("")}</select><button class="x" data-del="e${i}">✕</button></div>`).join("");
+ $("exp").innerHTML=(r.exp||[]).map((e,i)=>`<div class="line" data-i="${i}"><select class="ei">${optsItems(e.i)}</select><input type="text" inputmode="decimal" class="ea" placeholder="金額" value="${e.a??""}"><select class="es">${SRC.map(s=>`<option${s===e.s?" selected":""}>${s}</option>`).join("")}</select><button class="x" data-del="e${i}">✕</button>${e.i===OTH?`<input type="text" class="en${(e.n||"").trim()?"":" need"}" placeholder="其他支出原因(必填)" value="${(e.n||"").replace(/"/g,"&quot;")}">`:""}</div>`).join("");
  $("dep").innerHTML=(r.dep||[]).map((e,i)=>`<div class="line d" data-i="${i}"><input type="date" class="dd" value="${e.d||$("d").value}"><input type="text" inputmode="decimal" class="da" placeholder="存款金額" value="${e.a??""}"><button class="x" data-del="d${i}">✕</button></div>`).join("")}
 function load(){showDate();const r=data[$("d").value]||{};$("pos").value=r.pos??"";$("nonop").value=r.nonop??"";$("nr").value=r.nr??"";$("cs").value=r.cs??"";$("cl").value=r.cl??"";$("cnt").value=r.cnt??"";$("note").value=r.note??"";drawLists();calc()}
 function chips(){$("chips").innerHTML=items.filter(Boolean).map(i=>`<button class="chip" data-chip="${i}">${i}</button>`).join("")}
 function collect(){const k=$("d").value;if(!k)return;const r={pos:$("pos").value.trim(),nonop:$("nonop").value.trim(),nr:$("nr").value.trim(),cs:$("cs").value.trim(),cl:$("cl").value.trim(),cnt:$("cnt").value.trim(),note:$("note").value.trim(),exp:[],dep:[]};
- document.querySelectorAll("#exp .line").forEach(l=>r.exp.push({i:l.querySelector(".ei").value,a:l.querySelector(".ea").value.trim(),s:l.querySelector(".es").value}));
+ document.querySelectorAll("#exp .line").forEach(l=>{const n=l.querySelector(".en");r.exp.push({i:l.querySelector(".ei").value,a:l.querySelector(".ea").value.trim(),s:l.querySelector(".es").value,n:n?n.value.trim():""})});
  document.querySelectorAll("#dep .line").forEach(l=>r.dep.push({d:l.querySelector(".dd").value,a:l.querySelector(".da").value.trim()}));
 r.exp.forEach(e=>{if(e.i&&e.s)smap[e.i]=e.s});try{localStorage.setItem("src_"+STORE,JSON.stringify(smap))}catch(_){}
  const empty=!r.pos&&!r.nonop&&!r.nr&&!r.cs&&!r.cl&&!r.cnt&&!r.note&&!r.exp.length&&!r.dep.length;
  if(empty)delete data[k];else data[k]=r;sv()}
 function calc(){const r=data[$("d").value]||{exp:[],dep:[]};let dr=0,st=0,tr=0;
- (r.exp||[]).forEach(e=>{const a=N(e.a);if(e.s==="抽屜現金")dr+=a;else if(e.s==="店內現金")st+=a;else tr+=a});
+ (r.exp||[]).forEach(e=>{const a=N(e.a);if(e.s==="抽屜現金")dr+=a;else if(e.s==="結存現金")st+=a;else tr+=a});
  $("nrw").textContent=(N(r.nonop)!==0&&!(r.nr||"").trim())?"⚠ 有營業外收入,請寫原因":"";
  const base=N(r.pos)+N(r.nonop),exp=Math.round((base-dr)*100)/100;
  $("k1").textContent=fm(base);$("k2").textContent=fm(dr);$("k3").textContent=fm(exp);
- $("esum").textContent=`費用合計 ${fm(dr+st+tr)}(抽屜現金 ${fm(dr)}・店內現金 ${fm(st)}・轉帳 ${fm(tr)})`;
+ $("esum").textContent=`費用合計 ${fm(dr+st+tr)}(抽屜現金 ${fm(dr)}・結存現金 ${fm(st)}・轉帳 ${fm(tr)})`;
  const c=(r.cnt||"").trim();
  if(c===""||isNaN(num(c))){$("k4").textContent="—";$("diff").textContent="—";$("diff").className="";$("dtxt").textContent="填入實點現金後自動顯示是否有差額。";return}
  const a=num(c),d=Math.round((a-exp)*100)/100;$("k4").textContent=fm(a);$("diff").textContent=(d>0?"+":"")+fm(d);$("diff").className=d===0?"ok":"bad";
  $("dtxt").textContent=d===0?"✔ 帳實相符,沒有差額":(d>0?"實點比應有現金多 "+fm(d)+",請檢查是否漏記支出":"實點比應有現金少 "+fm(-d)+",請檢查是否漏記支出或短少")}
 function change(){collect();calc();people()}
 function go(n){collect();const d=new Date($("d").value+"T00:00:00");d.setDate(d.getDate()+n);$("d").value=iso(d);$("m").value=$("d").value.slice(0,7);load()}
-document.addEventListener("input",e=>{if(e.target.closest("#exp,#dep")||["pos","nonop","nr","cs","cl","cnt","note"].includes(e.target.id))change()});
-document.addEventListener("change",e=>{if(e.target.closest("#exp,#dep"))change()});
+document.addEventListener("input",e=>{if(e.target.classList.contains("en"))e.target.classList.toggle("need",!e.target.value.trim());if(e.target.closest("#exp,#dep")||["pos","nonop","nr","cs","cl","cnt","note"].includes(e.target.id))change()});
+document.addEventListener("change",e=>{if(e.target.closest("#exp,#dep")){change();if(e.target.classList.contains("ei")){drawLists();calc()}}});
 document.addEventListener("click",e=>{const c=e.target.closest("[data-chip]");if(c){collect();const r=rec();(r.exp=r.exp||[]).push({i:c.dataset.chip,a:"",s:smap[c.dataset.chip]||"抽屜現金"});sv();drawLists();calc();const a=document.querySelectorAll("#exp .ea");a[a.length-1].focus();return}
  const b=e.target.closest("[data-del]");if(!b)return;const t=b.dataset.del,i=+t.slice(1);const r=rec();(t[0]==="e"?r.exp:r.dep).splice(i,1);sv();drawLists();calc()});
 $("addE").onclick=()=>{collect();const r=rec();(r.exp=r.exp||[]).push({i:"",a:"",s:"抽屜現金"});sv();drawLists();calc();const s=document.querySelectorAll("#exp .ei");s[s.length-1].focus()};
@@ -156,17 +157,19 @@ function xlsx(s1,s2){return zip([
  ["xl/worksheets/sheet1.xml",s1],["xl/worksheets/sheet2.xml",s2]])}
 function exportXlsx(){collect();const ym=$("m").value;if(!ym)return $("msg").textContent="請選月份";
  const keys=Object.keys(data).filter(k=>k.startsWith(ym)).sort();const nop=keys.filter(k=>(data[k].pos||data[k].cnt)&&(!(data[k].cs||"").trim()||!(data[k].cl||"").trim()));if(nop.length){$("msg").style.color="var(--bad)";return $("msg").textContent="這些日期缺「收銀人員」或「結帳人員」:"+nop.map(k=>k.slice(5)).join("、")}
+ const noR=keys.filter(k=>(data[k].exp||[]).some(e=>e.i===OTH&&num(e.a)!=null&&!(e.n||"").trim()));if(noR.length){$("msg").style.color="var(--bad)";return $("msg").textContent="這些日期的「其他支出」沒寫原因:"+noR.map(k=>k.slice(5)).join("、")}
  const miss=keys.filter(k=>N(data[k].nonop)!==0&&!(data[k].nr||"").trim());if(miss.length){$("msg").style.color="var(--bad)";return $("msg").textContent="這些日期有營業外收入但沒寫原因:"+miss.map(k=>k.slice(5)).join("、")}
  if(!keys.length){$("msg").style.color="var(--bad)";return $("msg").textContent="這個月份沒有資料"}
- const R=[["店名","年月","日期","類型","項目","金額","來源/說明","註記","ID"]],D=[["日期","帳上現金","營業外收入","抽屜現金支出","應有現金","實點現金","差額","店內現金支出","轉帳支出","銀行存款","營業外收入原因","收銀人員","結帳人員","註記"]];
+ const R=[["店名","年月","日期","類型","項目","金額","來源/說明","註記","ID"]],D=[["日期","帳上現金","營業外收入","抽屜現金支出","應有現金","實點現金","差額","結存現金支出","轉帳支出","銀行存款","營業外收入原因","收銀人員","結帳人員","註記"]];
  keys.forEach(k=>{const r=data[k],b=[STORE,ym,{d:k}];
   [["帳上現金",r.pos],["營業外收入",r.nonop],["實點現金",r.cnt]].forEach(([n,v])=>{const a=num(v);if(a!=null&&!isNaN(a))R.push([...b,"現金帳",n,a,n==="營業外收入"?(r.nr||""):"","",`${STORE}|${k}|現金帳|${n}`])});
   if(r.cs)R.push([...b,"現金帳","收銀人員","",r.cs,"",`${STORE}|${k}|現金帳|收銀人員`]);if(r.cl)R.push([...b,"現金帳","結帳人員","",r.cl,"",`${STORE}|${k}|現金帳|結帳人員`]);
-  if(r.note)R.push([...b,"現金帳","註記","","",r.note,`${STORE}|${k}|現金帳|註記`]);
-  let dr=0,st=0,tr=0;(r.exp||[]).forEach((e,i)=>{const a=num(e.a);if(!e.i||a==null||isNaN(a))return;R.push([...b,"費用",e.i,a,e.s,"",`${STORE}|${k}|費用|${i+1}`]);if(e.s==="抽屜現金")dr+=a;else if(e.s==="店內現金")st+=a;else tr+=a});
+  const oth=(r.exp||[]).filter(e=>e.i===OTH&&e.n&&num(e.a)!=null).map(e=>`其他支出:${e.n} ${num(e.a)}`).join(";");const noteAll=[r.note,oth].filter(Boolean).join("  ");
+  if(noteAll)R.push([...b,"現金帳","註記","","",noteAll,`${STORE}|${k}|現金帳|註記`]);
+  let dr=0,st=0,tr=0;(r.exp||[]).forEach((e,i)=>{const a=num(e.a);if(!e.i||a==null||isNaN(a))return;R.push([...b,"費用",e.i,a,e.s,e.i===OTH?e.n:"",`${STORE}|${k}|費用|${i+1}`]);if(e.s==="抽屜現金")dr+=a;else if(e.s==="結存現金")st+=a;else tr+=a});
   let dep=0;(r.dep||[]).forEach((e,i)=>{const a=num(e.a);if(a==null||isNaN(a))return;R.push([STORE,(e.d||k).slice(0,7),{d:e.d||k},"存款","銀行存款",a,"存款","",`${STORE}|${k}|存款|${i+1}`]);dep+=a});
   const base=N(r.pos)+N(r.nonop),ex=Math.round((base-dr)*100)/100,c=num(r.cnt);
-  D.push([{d:k},num(r.pos)??"",num(r.nonop)??"",dr||"",ex,c==null||isNaN(c)?"":c,c==null||isNaN(c)?"":Math.round((c-ex)*100)/100,st||"",tr||"",dep||"",r.nr||"",r.cs||"",r.cl||"",r.note||""])});
+  D.push([{d:k},num(r.pos)??"",num(r.nonop)??"",dr||"",ex,c==null||isNaN(c)?"":c,c==null||isNaN(c)?"":Math.round((c-ex)*100)/100,st||"",tr||"",dep||"",r.nr||"",r.cs||"",r.cl||"",noteAll])});
  const blob=xlsx(sheet(R,[12,10,13,10,14,12,14,28,30]),sheet(D,[13,12,12,13,12,12,10,13,12,12,26,12,12,30]));
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`門市輸入_${STORE}_${ym}.xlsx`;document.body.appendChild(a);a.click();a.remove();
  $("msg").style.color="var(--ok)";$("msg").textContent="已匯出 "+a.download}
